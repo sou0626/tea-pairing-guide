@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 /**
  * Tea Pairing Guide - スコーンやクッキーに合う紅茶
@@ -46,25 +47,97 @@ const TeaVarieties = [
     name: "アッサム",
     profile: "濃厚で力強い味わい。スコーンのバター感と相性抜群。",
     pairing: "スコーン、ショートブレッド",
-    image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663639395186/QDmo7FLXeky9kvPp25ft3s/assam-tea-FqAc4evsQwDSMsp8HsVY8R.webp"
+    image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663639395186/QDmo7FLXeky9kvPp25ft3s/assam-tea-FqAc4evsQwDSMsp8HsVY8R.webp",
+    origin: "インド（アッサム地方）",
+    flavor: "モルティ、蜂蜜、ココア",
+    harvest: "通年（1番茶が最高級）"
   },
   {
     name: "ダージリン",
     profile: "繊細で花のような香り。軽めのクッキーに最適。",
     pairing: "マカロン、フィンガーサンドイッチ",
-    image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663639395186/QDmo7FLXeky9kvPp25ft3s/darjeeling-tea-4g5ScFNkZseE6v3pPVE6Ej.webp"
+    image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663639395186/QDmo7FLXeky9kvPp25ft3s/darjeeling-tea-4g5ScFNkZseE6v3pPVE6Ej.webp",
+    origin: "インド（ダージリン地方）",
+    flavor: "マスカット、花、フルーティ",
+    harvest: "春（ファーストフラッシュが最高級）"
   },
   {
     name: "アールグレイ",
     profile: "ベルガモットの爽やかさ。甘いお菓子とバランス。",
     pairing: "チョコレートクッキー、タルト",
-    image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663639395186/QDmo7FLXeky9kvPp25ft3s/earl-grey-tea-32UFABh3pm9csjBiSakqm4.webp"
+    image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663639395186/QDmo7FLXeky9kvPp25ft3s/earl-grey-tea-32UFABh3pm9csjBiSakqm4.webp",
+    origin: "イギリス（ブレンド）",
+    flavor: "ベルガモット、シトラス、華やか",
+    harvest: "ブレンド紅茶"
   },
   {
     name: "セイロン",
     profile: "バランスの取れた深い味わい。万能型。",
     pairing: "様々なお菓子に対応",
-    image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663639395186/QDmo7FLXeky9kvPp25ft3s/ceylon-tea-baDieo7EHCZttv4cAdmXbF.webp"
+    image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663639395186/QDmo7FLXeky9kvPp25ft3s/ceylon-tea-baDieo7EHCZttv4cAdmXbF.webp",
+    origin: "スリランカ",
+    flavor: "スパイス、ココア、深い香り",
+    harvest: "通年（高地産が最高級）"
+  }
+];
+
+const TeaBrewing = [
+  {
+    step: 1,
+    title: "ティーポットを温める",
+    description: "熱湯をティーポットに注ぎ、30秒ほど温めてから捨てます。これにより紅茶の香りと味わいが引き出されやすくなります。"
+  },
+  {
+    step: 2,
+    title: "紅茶を入れる",
+    description: "温めたティーポットに茶葉を入れます。目安は1人分（カップ1杯）につき小さじ1杯の紅茶。好みに応じて調整してください。"
+  },
+  {
+    step: 3,
+    title: "熱湯を注ぐ",
+    description: "沸騰したての熱湯をティーポットに注ぎます。紅茶の種類によって異なりますが、一般的には95～100℃の熱湯が最適です。"
+  },
+  {
+    step: 4,
+    title: "蒸らす",
+    description: "ティーポットに蓋をして、3～5分間蒸らします。紅茶の種類によって異なります。アッサムは4～5分、ダージリンは3～4分が目安です。"
+  },
+  {
+    step: 5,
+    title: "カップに注ぐ",
+    description: "ティーポットからカップに注ぎます。最後の一滴まで注ぎ切ることで、濃さが均等になります。"
+  },
+  {
+    step: 6,
+    title: "楽しむ",
+    description: "温かいうちに召し上がってください。ミルクやはちみつを加えてもよく、スコーンやクッキーと一緒に楽しむのが最高です。"
+  }
+];
+
+const TeaTrivia = [
+  {
+    title: "紅茶の歴史",
+    content: "紅茶は17世紀にポルトガルからイギリスへ伝わり、18世紀にはイギリス上流階級の間で大流行しました。ティータイムの文化はこの時代に生まれたのです。"
+  },
+  {
+    title: "ティーバッグの誕生",
+    content: "ティーバッグは1908年にアメリカで誕生しました。当初は絹でできた小さな袋に紅茶を詰めたもので、今日のティーバッグの原型となりました。"
+  },
+  {
+    title: "紅茶の健康効果",
+    content: "紅茶に含まれるポリフェノールには抗酸化作用があり、心臓病やがんの予防に効果があるとされています。また、カフェインは集中力を高めるのに役立ちます。"
+  },
+  {
+    title: "ティータイムの種類",
+    content: "イギリスには複数のティータイムがあります。アフタヌーンティー（午後3時）、ハイティー（夕方5時）、サパータイム（夜8時）など、時間帯によって異なります。"
+  },
+  {
+    title: "紅茶の色の秘密",
+    content: "紅茶の色は酸化度によって決まります。完全に酸化した紅茶は深い赤褐色になり、これが紅茶の特徴的な色です。緑茶は酸化が少ないため、緑色なのです。"
+  },
+  {
+    title: "世界の紅茶消費量",
+    content: "世界で最も紅茶を消費する国はトルコで、次にイギリス、インドが続きます。イギリス人は1人当たり年間2.2kgの紅茶を消費するとされています。"
   }
 ];
 
@@ -119,6 +192,20 @@ export default function Home() {
               <div className="p-6">
                 <h3 className="text-2xl font-bold text-primary mb-3">{tea.name}</h3>
                 <p className="text-foreground/80 mb-4">{tea.profile}</p>
+                <div className="space-y-3 mb-4">
+                  <div className="text-sm">
+                    <p className="font-semibold text-secondary">原産地</p>
+                    <p className="text-foreground/70">{tea.origin}</p>
+                  </div>
+                  <div className="text-sm">
+                    <p className="font-semibold text-secondary">風味</p>
+                    <p className="text-foreground/70">{tea.flavor}</p>
+                  </div>
+                  <div className="text-sm">
+                    <p className="font-semibold text-secondary">収穫時期</p>
+                    <p className="text-foreground/70">{tea.harvest}</p>
+                  </div>
+                </div>
                 <div className="pt-4 border-t border-secondary/20">
                   <p className="text-sm font-semibold text-secondary mb-1">おすすめペアリング</p>
                   <p className="text-foreground/70">{tea.pairing}</p>
@@ -126,6 +213,30 @@ export default function Home() {
               </div>
             </Card>
           ))}
+        </div>
+      </section>
+
+      {/* Tea Brewing Guide Section */}
+      <section className="bg-secondary/5 py-16 md:py-24">
+        <div className="container">
+          <h2 className="text-3xl md:text-4xl font-bold mb-12 text-center text-primary">
+            紅茶の完璧な淹れ方 - ステップバイステップガイド
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {TeaBrewing.map((step) => (
+              <Card key={step.step} className="p-6 bg-white border-2 border-secondary/30">
+                <div className="flex items-start gap-4">
+                  <div className="flex-shrink-0 w-12 h-12 bg-primary text-primary-foreground rounded-full flex items-center justify-center font-bold text-lg">
+                    {step.step}
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="text-lg font-bold text-primary mb-2">{step.title}</h3>
+                    <p className="text-foreground/80 text-sm leading-relaxed">{step.description}</p>
+                  </div>
+                </div>
+              </Card>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -205,6 +316,30 @@ export default function Home() {
             </Card>
           </div>
         </div>
+      </section>
+
+      {/* Tea Trivia Section */}
+      <section className="container py-16 md:py-24">
+        <h2 className="text-3xl md:text-4xl font-bold mb-12 text-center text-primary">
+          紅茶の豆知識 - ワクワクする紅茶の世界
+        </h2>
+        <Tabs defaultValue="trivia-0" className="w-full">
+          <TabsList className="grid w-full grid-cols-2 md:grid-cols-3 lg:grid-cols-6 mb-8">
+            {TeaTrivia.map((trivia, idx) => (
+              <TabsTrigger key={idx} value={`trivia-${idx}`} className="text-xs md:text-sm">
+                {trivia.title}
+              </TabsTrigger>
+            ))}
+          </TabsList>
+          {TeaTrivia.map((trivia, idx) => (
+            <TabsContent key={idx} value={`trivia-${idx}`}>
+              <Card className="p-8 bg-white border-2 border-secondary/30">
+                <h3 className="text-2xl font-bold text-primary mb-4">{trivia.title}</h3>
+                <p className="text-lg text-foreground/80 leading-relaxed">{trivia.content}</p>
+              </Card>
+            </TabsContent>
+          ))}
+        </Tabs>
       </section>
 
       {/* CTA Section */}
