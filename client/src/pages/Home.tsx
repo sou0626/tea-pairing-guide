@@ -75,8 +75,8 @@ export default function Home() {
       <header className="sticky top-0 z-50 bg-primary text-primary-foreground shadow-lg">
         <nav className="container py-6 flex items-center justify-between">
           <div>
-            <h1 className="text-2xl md:text-3xl font-bold">Tea Pairing Guide</h1>
-            <p className="text-sm md:text-base opacity-90">スコーンとクッキーに合う至福の紅茶</p>
+            <h1 className="text-2xl md:text-3xl font-bold">紅茶ペアリングガイド</h1>
+            <p className="text-sm md:text-base opacity-90">スコーン・クッキーに合う紅茶の選び方</p>
           </div>
         </nav>
       </header>
@@ -92,7 +92,7 @@ export default function Home() {
         <div className="relative container py-20 md:py-32">
           <div className="max-w-2xl">
             <h2 className="text-4xl md:text-5xl font-bold mb-6 text-primary">
-              ティータイムを彩る<br />最高のペアリング
+              スコーンとクッキーに合う<br />最高の紅茶を見つけよう
             </h2>
             <p className="text-lg md:text-xl text-foreground/80 mb-8 leading-relaxed">
               イギリスの伝統的なティータイムに欠かせないスコーンやクッキー。その素朴で豊かな味わいを最大限に引き立てるのは、やはり選び抜かれた一杯の紅茶です。小麦の香ばしさやバターの風味に寄り添い、口の中をさっぱりとさせてくれる紅茶は、お菓子の美味しさを何倍にも膨らませてくれます。
@@ -104,7 +104,7 @@ export default function Home() {
       {/* Tea Varieties Section */}
       <section className="container py-16 md:py-24">
         <h2 className="text-3xl md:text-4xl font-bold mb-12 text-center text-primary">
-          紅茶の種類と特徴
+          紅茶の種類別ガイド - アッサム・ダージリン・アールグレイ・セイロン
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {TeaVarieties.map((tea, idx) => (
@@ -132,7 +132,7 @@ export default function Home() {
       {/* Featured Products Section */}
       <section className="container py-16 md:py-24">
         <h2 className="text-3xl md:text-4xl font-bold mb-12 text-center text-primary">
-          厳選商品
+          おすすめの紅茶商品 - KUSMI TEA・雅紅茶・KINEEL
         </h2>
         <div className="space-y-16">
           {TeaProducts.map((product) => (
@@ -179,7 +179,7 @@ export default function Home() {
       <section className="bg-primary text-primary-foreground py-16 md:py-24">
         <div className="container">
           <h2 className="text-3xl md:text-4xl font-bold mb-12 text-center">
-            紅茶選びのコツ
+            紅茶選びのコツ - スコーン・クッキーとの相性を高める方法
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <Card className="bg-primary/20 border border-primary-foreground/30 p-6">
@@ -211,7 +211,7 @@ export default function Home() {
       <section className="container py-16 md:py-24">
         <div className="bg-secondary/10 border-2 border-secondary rounded-lg p-8 md:p-12 text-center">
           <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">
-            あなたの最高の組み合わせを見つけよう
+            スコーン・クッキーに合う紅茶で特別なティータイムを
           </h2>
           <p className="text-lg text-foreground/80 mb-8 max-w-2xl mx-auto">
             お気に入りの紅茶を見つけることは、日々のティータイムを特別な儀式へと変えてくれます。スコーンのしっとりとした食感や、クッキーのサクサク感に合わせて、その日の気分で紅茶を選んでみてはいかがでしょうか。
@@ -236,9 +236,9 @@ export default function Home() {
         <div className="container">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
             <div>
-              <h4 className="font-bold text-lg mb-4">Tea Pairing Guide</h4>
+              <h4 className="font-bold text-lg mb-4">紅茶ペアリングガイド</h4>
               <p className="text-primary-foreground/80">
-                スコーンやクッキーに合う紅茶を紹介するガイド。
+                スコーン・クッキーに合う紅茶の選び方と商品紹介。アッサム、ダージリン、アールグレイなど、最高のペアリングを見つけよう。
               </p>
             </div>
             <div>
@@ -259,7 +259,7 @@ export default function Home() {
             </div>
           </div>
           <div className="border-t border-primary-foreground/20 pt-8 text-center text-primary-foreground/70">
-            <p>&copy; 2026 Tea Pairing Guide. All rights reserved.</p>
+            <p>&copy; 2026 紅茶ペアリングガイド. All rights reserved.</p>
           </div>
         </div>
       </footer>
