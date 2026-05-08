@@ -45,22 +45,26 @@ const TeaVarieties = [
   {
     name: "アッサム",
     profile: "濃厚で力強い味わい。スコーンのバター感と相性抜群。",
-    pairing: "スコーン、ショートブレッド"
+    pairing: "スコーン、ショートブレッド",
+    image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663639395186/QDmo7FLXeky9kvPp25ft3s/assam-tea-FqAc4evsQwDSMsp8HsVY8R.webp"
   },
   {
     name: "ダージリン",
     profile: "繊細で花のような香り。軽めのクッキーに最適。",
-    pairing: "マカロン、フィンガーサンドイッチ"
+    pairing: "マカロン、フィンガーサンドイッチ",
+    image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663639395186/QDmo7FLXeky9kvPp25ft3s/darjeeling-tea-4g5ScFNkZseE6v3pPVE6Ej.webp"
   },
   {
     name: "アールグレイ",
     profile: "ベルガモットの爽やかさ。甘いお菓子とバランス。",
-    pairing: "チョコレートクッキー、タルト"
+    pairing: "チョコレートクッキー、タルト",
+    image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663639395186/QDmo7FLXeky9kvPp25ft3s/earl-grey-tea-32UFABh3pm9csjBiSakqm4.webp"
   },
   {
     name: "セイロン",
     profile: "バランスの取れた深い味わい。万能型。",
-    pairing: "様々なお菓子に対応"
+    pairing: "様々なお菓子に対応",
+    image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663639395186/QDmo7FLXeky9kvPp25ft3s/ceylon-tea-baDieo7EHCZttv4cAdmXbF.webp"
   }
 ];
 
@@ -104,12 +108,21 @@ export default function Home() {
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {TeaVarieties.map((tea, idx) => (
-            <Card key={idx} className="p-6 bg-white border-2 border-secondary/30 hover:border-secondary/60 transition-colors">
-              <h3 className="text-2xl font-bold text-primary mb-3">{tea.name}</h3>
-              <p className="text-foreground/80 mb-4">{tea.profile}</p>
-              <div className="pt-4 border-t border-secondary/20">
-                <p className="text-sm font-semibold text-secondary mb-1">おすすめペアリング</p>
-                <p className="text-foreground/70">{tea.pairing}</p>
+            <Card key={idx} className="overflow-hidden bg-white border-2 border-secondary/30 hover:border-secondary/60 transition-colors">
+              <div className="aspect-square overflow-hidden">
+                <img 
+                  src={tea.image}
+                  alt={tea.name}
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                />
+              </div>
+              <div className="p-6">
+                <h3 className="text-2xl font-bold text-primary mb-3">{tea.name}</h3>
+                <p className="text-foreground/80 mb-4">{tea.profile}</p>
+                <div className="pt-4 border-t border-secondary/20">
+                  <p className="text-sm font-semibold text-secondary mb-1">おすすめペアリング</p>
+                  <p className="text-foreground/70">{tea.pairing}</p>
+                </div>
               </div>
             </Card>
           ))}
@@ -119,7 +132,7 @@ export default function Home() {
       {/* Featured Products Section */}
       <section className="container py-16 md:py-24">
         <h2 className="text-3xl md:text-4xl font-bold mb-12 text-center text-primary">
-          厳選アフィリエイト商品
+          厳選商品
         </h2>
         <div className="space-y-16">
           {TeaProducts.map((product) => (
@@ -225,7 +238,7 @@ export default function Home() {
             <div>
               <h4 className="font-bold text-lg mb-4">Tea Pairing Guide</h4>
               <p className="text-primary-foreground/80">
-                スコーンやクッキーに合う紅茶を紹介するアフィリエイトガイド。
+                スコーンやクッキーに合う紅茶を紹介するガイド。
               </p>
             </div>
             <div>
@@ -247,7 +260,6 @@ export default function Home() {
           </div>
           <div className="border-t border-primary-foreground/20 pt-8 text-center text-primary-foreground/70">
             <p>&copy; 2026 Tea Pairing Guide. All rights reserved.</p>
-            <p className="text-sm mt-2">当サイトはアフィリエイトリンクを含みます。</p>
           </div>
         </div>
       </footer>
